@@ -1,6 +1,6 @@
 {
   "meta": {
-    "url": "https://www.foundouble.com",
+    "url": "https://foundouble.com",
     "title": "Foundouble — Build. Compound. Repeat.",
     "description": {
       "ko": "파운더블은 기업을 창업하고 성장시키고 매각해 본 경험으로, 창업자들과 함께 다음 기업을 만드는 독립 벤처스튜디오입니다.",
@@ -10,7 +10,7 @@
   "contact": {
     "email": "hsp88yo@gmail.com",
     "address": { "ko": "서울 강남구 강남대로 354, 905호", "en": "905, 354 Gangnam-daero, Gangnam-gu, Seoul" },
-    "formAccessKey": ""
+    "formAccessKey": "c97cb468-3f7d-4361-ad4b-ea60b11a7a41"
   },
   "hero": {
     "label": { "ko": "Independent Venture Studio & Investor · 독립 벤처스튜디오", "en": "Independent Venture Studio & Investor" },

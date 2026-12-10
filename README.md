@@ -1,6 +1,6 @@
 # Foundouble 웹사이트
 
-[www.foundouble.com](https://www.foundouble.com) 의 소스코드입니다. 백엔드 없이 동작하는 정적 사이트이고, `main` 브랜치에 변경이 올라가면 GitHub Pages로 자동 배포됩니다.
+[foundouble.com](https://foundouble.com) 의 소스코드입니다. 백엔드 없이 동작하는 정적 사이트이고, `main` 브랜치에 변경이 올라가면 GitHub Pages로 자동 배포됩니다.
 
 ## 구조
 
@@ -36,9 +36,9 @@ npx serve dist        # 또는: python3 -m http.server -d dist 8000
 2. **Actions** 탭에서 `Deploy site` 가 초록색으로 끝나면 `https://hsp88yo.github.io/camelpartners/` 에서 확인할 수 있습니다.
 3. 무료 요금제에서는 저장소가 **Public** 이어야 GitHub Pages를 쓸 수 있습니다.
 
-## 도메인 연결 (www.foundouble.com)
+## 도메인 연결 (foundouble.com)
 
-1. 저장소 **Settings → Pages → Custom domain** 에 `www.foundouble.com` 을 입력하고 Save.
+1. 저장소 **Settings → Pages → Custom domain** 에 `foundouble.com` 을 입력하고 Save.
 2. 도메인을 구입한 업체의 DNS 관리 화면에서 아래 레코드를 추가합니다.
 
 | 종류 | 호스트(이름) | 값 |
@@ -50,7 +50,7 @@ npx serve dist        # 또는: python3 -m http.server -d dist 8000
 | A | `@` | `185.199.111.153` |
 
 3. DNS가 퍼지면(보통 수십 분, 길게는 하루) Settings → Pages 에 확인 표시가 뜹니다. 그 뒤 **Enforce HTTPS** 를 체크합니다.
-4. `foundouble.com` 으로 들어와도 `www.foundouble.com` 으로 자동 이동합니다.
+4. `www.foundouble.com` 으로 들어와도 `foundouble.com` 으로 자동 이동합니다.
 
 ## 문의 폼 연결
 
