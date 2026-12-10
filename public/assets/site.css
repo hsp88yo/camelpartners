@@ -342,3 +342,14 @@ main{display:block}
 @media (max-width:760px) and (max-height:800px){
 .tile{aspect-ratio:5/2}.tile__info{padding:7px 10px}.tile__foot{display:none}.making .num{display:none}
 }
+/* contact form: ordinary form proportions — boxed fields, compact height, a thin focus ring */
+.form{gap:12px;max-width:440px;padding:22px}
+.field .label{display:block;margin-bottom:6px;font-size:11px}
+.field input,.field textarea{height:40px;min-height:0;padding:8px 12px;font-size:15px;line-height:1.4;border:1px solid var(--rule);border-radius:0;background:rgba(127,127,127,.08)}
+.field textarea{height:84px;min-height:84px;max-height:200px;padding:10px 12px}
+.field input:focus,.field textarea:focus,.field input:focus-visible,.field textarea:focus-visible{outline:0;border-color:var(--rule-strong);background:rgba(127,127,127,.14)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-width:1px;border-color:var(--rule-strong)}
+.form__send{font-size:17px;padding-bottom:6px;min-height:40px}
+.form__foot{margin-top:2px}
+#form-done{max-width:440px}
+@media (max-width:760px){.form{max-width:none;padding:16px;gap:10px}.field input{height:42px;font-size:16px}.field textarea{font-size:16px;height:76px;min-height:76px}}
