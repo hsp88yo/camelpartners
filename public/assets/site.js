@@ -18,31 +18,14 @@
   var current = -1;
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
-  /* ---------- language ---------- */
-  function setLang(lang, save) {
-    lang = lang === 'en' ? 'en' : 'ko';
-    site.setAttribute('data-lang', lang);
-    root.setAttribute('lang', lang);
-    Array.prototype.forEach.call(site.querySelectorAll('[data-set-lang]'), function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
-    });
-    if (save) { try { localStorage.setItem('f2-lang', lang); } catch (e) {} }
-    label();
-  }
-  var startLang = null;
-  try { startLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('f2-lang'); } catch (e) {}
-  site.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-set-lang]');
-    if (b) setLang(b.getAttribute('data-set-lang'), true);
-  });
-
   /* ---------- background stage: one layer per scene, images loaded only near the current scene ---------- */
+  var canvas = stage.querySelector('.motif');
   var layers = scenes.map(function (s) {
     var d = document.createElement('div');
     d.className = 'layer ' + (s.classList.contains('l') ? 'l' : 'd');
     d.setAttribute('data-on', 'false');
     d.innerHTML = '<img alt="" decoding="async"><span class="tint"></span>';
-    stage.appendChild(d);
+    stage.insertBefore(d, canvas);
     return d;
   });
   function load(i) {
@@ -51,6 +34,100 @@
     var src = scenes[i].getAttribute(narrow.matches ? 'data-m' : 'data-d');
     if (img.getAttribute('src') !== src) img.setAttribute('src', src);
   }
+
+
+  /* ---------- moving figures: a few scenes carry a line drawing tied to what they say ---------- */
+  var ctx = canvas.getContext('2d');
+  var raf = 0, fig = '', figStart = 0, ink = '244,242,238', W = 0, H = 0, small = false;
+  function fit() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = stage.clientWidth; H = stage.clientHeight; small = W < 760;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function seg(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+  function dot(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { v = clamp(v); return v * v * (3 - 2 * v); }
+  // each figure loops: draw in, hold, fade out
+  function cycle(t, len) { var p = (t % len) / len; return { p: p, out: p > 0.88 ? 1 - (p - 0.88) / 0.12 : 1 }; }
+  function branch(x, y, ang, len, d, g) {
+    var k = clamp(g - d);
+    if (d >= 7 || k <= 0) return;
+    var x2 = x + Math.cos(ang) * len * k, y2 = y + Math.sin(ang) * len * k;
+    seg(x, y, x2, y2);
+    if (k >= 1) { dot(x2, y2, 2); branch(x2, y2, ang - 0.38, len * 0.74, d + 1, g); branch(x2, y2, ang + 0.38, len * 0.74, d + 1, g); }
+  }
+  var rnd = []; for (var q = 0, sd = 7; q < 120; q++) { sd = (sd * 16807) % 2147483647; rnd.push(sd / 2147483647); }
+  var figures = {
+    // one becomes two becomes four: the company that makes the next ones possible
+    tree: function (t, a) {
+      var c = cycle(t, 18); ctx.globalAlpha = a * c.out;
+      branch(small ? W * 0.5 : W * 0.76, H * (small ? 0.99 : 0.95), -1.5708, H * (small ? 0.16 : 0.2), 0, clamp(c.p / 0.6) * 7);
+    },
+    // experience compounds: every ring is wider than the one before by the same ratio
+    rings: function (t, a) {
+      var c = cycle(t, 16), n = 8, g = clamp(c.p / 0.7) * n, cx = small ? W * 0.5 : W * 0.78, cy = H * (small ? 0.72 : 0.5);
+      for (var i = 0; i < n; i++) {
+        var k = ease(g - i); if (k <= 0) break;
+        ctx.globalAlpha = a * c.out * k;
+        ctx.beginPath(); ctx.arc(cx, cy, H * (small ? 0.022 : 0.034) * Math.pow(1.42, i) * (0.86 + 0.14 * k), 0, 6.2832); ctx.stroke();
+      }
+      ctx.globalAlpha = a * c.out; dot(cx, cy, 2.5);
+    },
+    // one line from 2015 through four chapters
+    path: function (t, a) {
+      var c = cycle(t, 16), g = ease(c.p / 0.7), marks = [0.1, 0.36, 0.62, 0.9];
+      var px = function (u) { return W * (0.06 + 0.9 * u); };
+      var py = function (u) { return H * ((small ? 0.9 : 0.86) - (small ? 0.16 : 0.5) * u) + Math.sin(u * 7.2) * H * (small ? 0.025 : 0.06); };
+      ctx.globalAlpha = a * c.out; ctx.beginPath();
+      for (var u = 0; u <= g; u += 0.005) { if (u === 0) ctx.moveTo(px(u), py(u)); else ctx.lineTo(px(u), py(u)); }
+      ctx.stroke();
+      marks.forEach(function (m) { if (g >= m) dot(px(m), py(m), 3.5); });
+    },
+    // founders × Foundouble: two circles that keep meeting
+    pair: function (t, a) {
+      var R = H * (small ? 0.07 : 0.13), cx = small ? W * 0.62 : W * 0.8, cy = H * (small ? 0.09 : 0.2);
+      var d = R * (0.5 + 0.7 * (0.5 + 0.5 * Math.cos(t * 0.5)));
+      ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.arc(cx - d, cy, R, 0, 6.2832); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + d, cy, R, 0, 6.2832); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.arc(cx - d, cy, R, 0, 6.2832); ctx.clip();
+      ctx.globalAlpha = a * 0.3; ctx.beginPath(); ctx.arc(cx + d, cy, R, 0, 6.2832); ctx.fill(); ctx.restore();
+    },
+    // the next ten years: change gathering speed
+    streaks: function (t, a) {
+      var c = cycle(t, 12), v = 0.12 + c.p * c.p * 2.4, travel = 12 * (0.12 * c.p + 0.8 * c.p * c.p * c.p), n = small ? 22 : 40;
+      ctx.globalAlpha = a * c.out * ease(c.p / 0.08);
+      for (var i = 0; i < n; i++) {
+        var sp = 0.4 + rnd[i] * 0.9, L = 18 + v * sp * (small ? 70 : 150);
+        var x = ((rnd[i + 40] * (W + L)) + travel * sp * W * 0.35) % (W + L) - L, y = H * (0.06 + 0.88 * rnd[i + 80]);
+        seg(x, y, x + L, y);
+      }
+    }
+  };
+  function frame(now) {
+    ctx.clearRect(0, 0, W, H);
+    if (!fig) { raf = 0; return; }
+    var t = (now - figStart) / 1000;
+    var a = (ink === '14,14,13' ? 0.24 : 0.3) * (small ? 0.6 : 1) * ease(t / 1.4);
+    ctx.strokeStyle = ctx.fillStyle = 'rgb(' + ink + ')'; ctx.lineWidth = 1;
+    figures[fig](t, a);
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  function figure(scene) {
+    var name = scene ? scene.getAttribute('data-motif') || '' : '';
+    if (!figures[name]) name = '';
+    fig = name; figStart = performance.now();
+    if (scene) ink = scene.classList.contains('l') ? '14,14,13' : '244,242,238';
+    if (name) { fit(); if (!raf) raf = requestAnimationFrame(frame); }
+    else if (ctx) ctx.clearRect(0, 0, W, H);
+  }
+  window.addEventListener('resize', function () { if (fig) fit(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (fig && !raf) raf = requestAnimationFrame(frame);
+  });
 
   /* ---------- which scene is on screen ---------- */
   function geom() {
@@ -65,9 +142,8 @@
   }
   function label() {
     if (current < 0 || !whereName) return;
-    var lang = site.getAttribute('data-lang');
     whereNo.textContent = pad(current + 1) + ' / ' + N;
-    whereName.textContent = scenes[current].getAttribute('data-name-' + lang) || '';
+    whereName.textContent = scenes[current].getAttribute('data-name') || '';
   }
   function activate(i) {
     if (i === current) return;
@@ -83,6 +159,7 @@
     if (prevBtn) prevBtn.disabled = i === 0;
     if (nextBtn) nextBtn.disabled = i === N - 1;
     if (on) { load(i); load(i + 1); load(i - 1); }
+    figure(on ? scenes[i] : null);
     label();
   }
   function measure() { activate(geom().idx); }
@@ -185,8 +262,8 @@
     if (cta) cta.hidden = state !== 'who';
     if (state === 'form') form.elements.name.focus({ preventScroll: true });
   }
-  function say(ko, en) {
-    msg.textContent = site.getAttribute('data-lang') === 'en' ? en : ko;
+  function say(text) {
+    msg.textContent = text;
     msg.hidden = false;
   }
   if (form) {
@@ -202,7 +279,7 @@
         if (!ok && !bad) bad = el;
       });
       if (bad) {
-        say(bad === f.email ? '이메일 주소를 확인해 주세요.' : '세 항목을 모두 적어 주세요.', bad === f.email ? 'Please check the email address.' : 'Please fill in all three fields.');
+        say(form.getAttribute(bad === f.email && f.email.value.trim() !== '' ? 'data-err-email' : 'data-err-empty'));
         bad.focus();
         return;
       }
@@ -216,6 +293,7 @@
           '&body=' + encodeURIComponent(data.message + '\n\n' + data.name + '\n' + data.email);
         return;
       }
+      var failText = (form.getAttribute('data-err-send') || '').replace('(이메일)', email);
       var send = form.querySelector('[type="submit"]');
       send.disabled = true;
       fetch('https://api.web3forms.com/submit', {
@@ -225,15 +303,14 @@
       }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success }; }); })
         .then(function (r) {
           if (r.ok) { form.reset(); showForm('done'); }
-          else say('전송하지 못했습니다. 잠시 후 다시 시도하거나 ' + email + ' 로 보내 주세요.', 'Could not send. Please try again, or write to ' + email + '.');
+          else say(failText);
         })
-        .catch(function () { say('전송하지 못했습니다. 연결을 확인하거나 ' + email + ' 로 보내 주세요.', 'Could not send. Check your connection, or write to ' + email + '.'); })
+        .catch(function () { say(failText); })
         .then(function () { send.disabled = false; });
     });
   }
 
   /* ---------- start ---------- */
-  setLang(startLang || 'ko', false);
   setMotion();
   window.addEventListener('load', measure);
 })();

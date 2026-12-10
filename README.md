@@ -6,9 +6,9 @@
 
 | 경로 | 내용 |
 | --- | --- |
-| `content/site.json` | 사이트의 모든 문구, 포트폴리오, 연락처 (한국어·영어) |
+| `content/site.json` | 사이트의 모든 문구, 포트폴리오, 연락처 |
 | `build.mjs` | `content/site.json` 을 읽어 `dist/index.html` 을 만드는 빌드 스크립트 (의존성 없음) |
-| `public/assets/site.css`, `site.js` | 스타일과 동작 (한 번에 한 장면 스크롤, 언어 전환, 문의 폼 등) |
+| `public/assets/site.css`, `site.js` | 스타일과 동작 (한 번에 한 장면 스크롤, 움직이는 배경 도형, 문의 폼 등) |
 | `public/assets/img/` | 장면별 배경 이미지 (PC용 `-d`, 모바일용 `-m`) |
 | `public/assets/logos/` | 포트폴리오·인수사 로고 (단색 PNG) |
 | `.pages.yml` | 편집 화면(Pages CMS) 설정 |
