@@ -2,8 +2,12 @@
 // Reads content/site.json, writes dist/index.html, copies public/ into dist/.
 // Run: node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const c = JSON.parse(readFileSync('content/site.json', 'utf8'));
+// A short fingerprint of each file goes into its address, so browsers fetch the new one right after a change.
+const ver = (file) => createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8);
+const cssV = ver('public/assets/site.css'), jsV = ver('public/assets/site.js');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const prose = (ps, mutedFrom = 99) => `<div class="prose">${ps.map((p, i) => `<p${i >= mutedFrom ? ' class="muted"' : ''}>${esc(p)}</p>`).join('')}</div>`;
 const br = (s) => esc(s).replace(/\. (?=\S)/, '.<br>');
@@ -252,7 +256,7 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="assets/img/dune-crest-d.webp" media="(min-width: 761px)">
 <link rel="preload" as="image" href="assets/img/dune-crest-m.webp" media="(max-width: 760px)">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=${cssV}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
@@ -289,7 +293,7 @@ const html = `<!doctype html>
 <main>${scenes.join('\n')}
 </main>
 </div>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=${jsV}" defer></script>
 </body>
 </html>
 `;
