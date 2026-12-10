@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="foundouble symbol">
+  <rect width="64" height="64" rx="14" fill="#111111"/>
+  <g transform="translate(-292.887, 57.815) scale(1.25053)" fill="#FFFFFF">
+    <g transform="translate(243.482, -5.400)">
+      <path d="M184 277 17 542H168L272 358L376 542H526L357 277L534 0H384L272 197L159 0H9Z" transform="translate(0.000, 0) scale(0.036085, -0.036085)"/>
+    </g>
+    <g transform="translate(263.228, -17.800)">
+      <path d="M503 0H38V93L207 277Q257 332 288.5 371.0Q320 410 334.5 444.5Q349 479 349 519Q349 568 324.0 592.5Q299 617 260 617Q220 617 184.5 598.5Q149 580 110 546L37 629Q65 654 98.0 676.0Q131 698 172.5 711.0Q214 724 271 724Q336 724 384.0 699.5Q432 675 457.5 632.0Q483 589 483 532Q483 474 460.5 426.0Q438 378 397.5 329.5Q357 281 303 221L206 115V109H503Z" transform="translate(0.000, 0) scale(0.024982, -0.024982)"/>
+    </g>
+  </g>
+</svg>

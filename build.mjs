@@ -208,7 +208,7 @@ ${['ko', 'en'].map((l) => `<ol class="who t-${l}" lang="${l}">${bw.who.map((x, i
 </div>
 </div>
 <footer class="foot">
-<span class="mark hide-m" style="font-size:22px" aria-label="Foundouble">FOUND<sup><b>2</b></sup></span>
+<span class="brand brand--foot hide-m" role="img" aria-label="foundouble"></span>
 <span>Foundouble<br><span class="muted">Venture Studio &amp; Investor</span></span>
 <span><a href="mailto:${esc(c.contact.email)}">${esc(c.contact.email)}</a><br><span class="muted">${b(c.contact.address)}</span></span>
 <span class="muted">© Foundouble.</span>
@@ -219,7 +219,7 @@ const N = scenes.length;
 const url = c.meta.url.replace(/\/$/, '');
 const ld = {
   '@context': 'https://schema.org', '@type': 'Organization', name: 'Foundouble', alternateName: '파운더블', url: url + '/',
-  logo: url + '/assets/icon-512.png', description: c.meta.description.en, email: c.contact.email,
+  logo: url + '/assets/brand/foundouble-v2-symbol-black-512.png', description: c.meta.description.en, email: c.contact.email,
   address: { '@type': 'PostalAddress', streetAddress: '강남대로 354, 905호', addressLocality: '강남구', addressRegion: '서울', addressCountry: 'KR' },
 };
 
@@ -243,8 +243,9 @@ const html = `<!doctype html>
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icon-64.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" type="image/svg+xml" href="assets/brand/foundouble-v2-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon-180x180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -261,7 +262,7 @@ const html = `<!doctype html>
 
 <header class="nav">
 <div class="nav__in"><div class="nav__row">
-<a class="mark" href="#top" aria-label="Foundouble">FOUND<sup><i>1</i><b>2</b></sup></a>
+<a class="brand" href="#top" aria-label="foundouble"></a>
 <nav aria-label="Primary"><ul class="navlinks"><li><a href="#about" data-group="about">About</a></li><li><a href="#studio" data-group="studio">Studio</a></li><li><a href="#portfolio" data-group="portfolio">Portfolio</a></li><li><a href="#contact" data-group="contact">Contact</a></li></ul></nav>
 <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="false">EN</button><button type="button" data-set-lang="ko" aria-pressed="true">KR</button></div>
 <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>

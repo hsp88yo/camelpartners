@@ -284,3 +284,9 @@ main{display:block}
 .eq__out{margin-top:6px;padding:10px 12px}
 .step .dots{max-width:36px}
 }
+
+/* brand logo: one-ink mask, so it follows the nav's blend colour on light and dark scenes */
+.brand{display:block;height:26px;aspect-ratio:282.96/44.35;background:currentColor;-webkit-mask:url(brand/foundouble-v2-logo-white.svg) left center/contain no-repeat;mask:url(brand/foundouble-v2-logo-white.svg) left center/contain no-repeat}
+.brand--foot{height:20px;flex:none}
+@container (max-width:760px){.brand{height:22px}}
+.brand{color:inherit}
