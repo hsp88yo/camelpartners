@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "url": "https://www.foundouble.com",
+    "title": "Foundouble — Build. Compound. Repeat.",
+    "description": {
+      "ko": "파운더블은 기업을 창업하고 성장시키고 매각해 본 경험으로, 창업자들과 함께 다음 기업을 만드는 독립 벤처스튜디오입니다.",
+      "en": "Foundouble is an independent venture studio built by people who have founded, scaled and sold a company — now building the next ones with founders."
+    }
+  },
+  "contact": {
+    "email": "hsp88yo@gmail.com",
+    "address": { "ko": "서울 강남구 강남대로 354, 905호", "en": "905, 354 Gangnam-daero, Gangnam-gu, Seoul" },
+    "formAccessKey": ""
+  },
+  "hero": {
+    "label": { "ko": "Independent Venture Studio & Investor · 독립 벤처스튜디오", "en": "Independent Venture Studio & Investor" },
+    "lede": {
+      "ko": "기업을 창업하고 성장시키고 매각해 본 경험으로, 창업자들과 함께 다음 기업을 만드는 독립 벤처스튜디오.",
+      "en": "An independent venture studio built by people who have founded, scaled and sold a company — now building the next ones with founders."
+    }
+  },
+  "belief": {
+    "title": "Entrepreneurship compounds.",
+    "sub": "기업가 정신은 복리로 성장합니다.",
+    "lede": {
+      "ko": "우리는 하나의 기업을 만드는 과정에서 축적된 경험과 자본, 사람과 통찰이 또 다른 기업을 만드는 기반이 된다고 믿습니다.",
+      "en": "We believe the experience, capital, people and insight built up in making one company become the foundation for the next."
+    },
+    "body": {
+      "ko": "파운더블은 새로운 가능성을 발견하고, 창업자들과 함께 기업을 만들며, 그 과정에서 창출된 가치를 다시 새로운 가능성에 투자하는 독립적인 벤처스튜디오입니다.",
+      "en": "Foundouble finds new possibilities, builds companies with founders, and reinvests what those companies create into the next possibility."
+    }
+  },
+  "mission": {
+    "ko": "가능성 있는 사람과 기술을 지속 가능한 기업으로 발전시킨다.",
+    "en": "Turn promising people and technology into enduring companies."
+  },
+  "vision": {
+    "ko": "하나의 기업에서 만들어진 가치와 경험이 다음 기업의 출발점이 되는 기업가 정신의 선순환 구조를 만든다.",
+    "en": "A cycle of entrepreneurship in which what one company creates and learns becomes the starting point of the next."
+  },
+  "origin": {
+    "title": "Every company makes the next possible.",
+    "sub": "하나의 기업이 다음 기업의 가능성을 만듭니다.",
+    "intro": { "ko": "2015년 빅인사이트의 창업에서 시작된 이야기.", "en": "A story that began with a founding in 2015." },
+    "beginning": {
+      "title": "The Beginning",
+      "sub": "결핍에서 시작하다.",
+      "paragraphs": [
+        {
+          "ko": "사업은 대개 개인의 결핍에서 시작된다고 생각합니다. 2015년, 저에게는 돈을 벌어야 하는 이유가 있었고 빠르게 성공하고 싶다는 열망이 컸습니다. 그래서 잃지 않는 방법부터 찾았고, 앱 개발 에이전시로 시작했습니다.",
+          "en": "Most businesses, I think, begin with something a person lacks. In 2015 I had reasons to earn, and a strong wish to succeed quickly. So I looked first for a way not to lose, and started as an app development agency."
+        },
+        {
+          "ko": "모두가 플랫폼 창업을 꿈꾸던 때였습니다. 그러나 국내 앱의 UX와 기술 수준은 해외에 미치지 못했고, 창업하려면 개발자 두 명부터 구해야 했습니다. 창업자 편에 선 에이전시가 필요했습니다. 우리는 먼저 우리 웹사이트부터 맡기고 싶게 만들었고, 아이디어를 구체화하는 컨설팅에서 개발까지 한 번에 맡았습니다.",
+          "en": "Everyone was dreaming of a platform business then. But Korean apps trailed overseas in UX and technology, and starting a company meant hiring at least two developers. Founders needed an agency on their side. We made our own website the first proof, then took ideas from consulting through development in one place."
+        }
+      ]
+    },
+    "journey": {
+      "title": "The Journey",
+      "sub": "에이전시에서 제품으로, 그리고 그 다음 단계로.",
+      "parts": [
+        {
+          "tag": "Pivot",
+          "title": { "ko": "외주를 접고 제품으로", "en": "From client work to our own product" },
+          "text": {
+            "ko": "에이전시의 성장이 목표는 아니었습니다. 앱을 만들어 드린 고객들은 운영 단계에서 마케팅과 고객 분석이 필요해져 다시 찾아왔지만, 국내에는 마땅한 솔루션이 없었습니다. 우리는 1년간 외주 사업을 모두 접고 20억 원의 대출로 자체 제품을 만들었습니다. 기업은 비용을 아껴 주는 것보다 돈을 벌어다 주는 솔루션에 돈을 씁니다. 그렇게 CRM 마케팅 SaaS로 전환했습니다.",
+            "en": "Growing the agency was never the goal. Clients whose apps we built came back at the operating stage needing marketing and customer analytics, and Korea had few solutions to offer. We stopped all client work for a year and took a ₩2 billion loan to build our own product. Companies pay for what earns them money before what saves it. We pivoted to CRM marketing SaaS."
+          }
+        },
+        {
+          "tag": "Product",
+          "title": { "ko": "시장에서 배우다", "en": "Learning in the market" },
+          "text": {
+            "ko": "15명의 팀은 기획이 완벽하지 않은 채로 시장에 부딪히며 배웠습니다. 각 카테고리 1위를 첫 고객으로 모시면 다음 브랜드들이 따라온다고 보고, 건강기능식품·뷰티·패션의 대표 브랜드와 함께 제품을 다듬었습니다. 1년 반 만의 정식 출시 후, MRR은 매달 22%씩 성장했습니다.",
+            "en": "A team of 15 learned by meeting the market with an imperfect plan. We believed that if the leader of each category came first, the brands behind it would follow, so we refined the product with leading names in health supplements, beauty and fashion. After a launch a year and a half in, MRR grew 22% a month."
+          }
+        },
+        {
+          "tag": "Scale",
+          "title": { "ko": "다음 단계, 그리고 시행착오", "en": "The next stage, and the mistake" },
+          "text": {
+            "ko": "6년간 외부 투자 없이 성장한 뒤, 회사를 더 크게 키우기 위해 PE에 지분 절반을 매각하고 공동 경영을 시작했습니다. 20명이던 조직은 130명을 넘었고, 두 회사를 인수했습니다. 잘 모르는 단계에서 너무 많은 의견을 듣다 방향을 놓쳤고, 회사의 본질이 흐려졌습니다. 가장 중요한 시행착오였습니다.",
+            "en": "After six years without outside investment, we sold half the company to a private equity firm to build it bigger together. Twenty people became more than 130, and we acquired two companies. At a stage I did not know well, I listened to too many opinions and lost direction. The essence of the company blurred. That was the mistake that mattered most."
+          }
+        }
+      ]
+    },
+    "learned": {
+      "title": "What We Learned",
+      "sub": "하나의 본질, 하나의 기준, 하나의 소명.",
+      "paragraphs": [
+        {
+          "ko": "매일 수십, 수백 가지 선택지 앞에서 나아가거나, 돌아가거나, 물러서는 결정을 합니다. 길을 모른 채 찍듯이 고르면 운 좋게 맞는 날도 있지만 오래가지 않습니다. 선택에 책임을 지고 그 결과를 겪어 낸 사람은, 한 번 와 본 길까지는 더 쉽게 닿을 수 있습니다.",
+          "en": "Every day brings dozens, even hundreds of options: go forward, go around, or step back. Choose blindly and luck may hold for a day, but not for long. Someone who has owned their choices and lived through the results can reach the places they have already been more easily."
+        },
+        {
+          "ko": "하지만 아는 길만 갈 수는 없습니다. 그래서 기업마다 단 하나의 본질과 기준, 소명을 정하고 꾸준히 나아가는 것. 그것이 오래가는 기업을 만드는 가장 중요한 일이라고 생각합니다.",
+          "en": "But no one can travel only known roads. So each company needs a single essence, a standard and a calling, and to keep walking toward it. That, I believe, is what makes a company last."
+        }
+      ]
+    },
+    "next": {
+      "title": "The Next Beginning",
+      "quote": { "ko": "창업은 처음일 수 있지만, 모든 것이 처음일 필요는 없습니다.", "en": "Founding may be new to you. Not everything has to be." },
+      "paragraphs": [
+        {
+          "ko": "AI 시대가 이렇게 빨리 오지 않았다면, 다시 하나의 아이템으로 사업을 했을 것입니다. 그러나 변화는 이미 개인과 회사 모두에게 와 있고 더 커질 것입니다. 이런 환경에서 하나의 아이템, 하나의 회사라는 형태는 스스로를 한계에 가두는 일이라고 판단했습니다.",
+          "en": "Had the AI era not arrived this fast, I would probably have built one more company around one product. But the change has already reached people and companies alike, and it will grow. In that environment, one product in one company felt like a limit of my own making."
+        },
+        {
+          "ko": "한 회사 안에서 여러 사업을 할 수도 있습니다. 하지만 회사는 한두 사람이 인생을 건 곳이어야 오래 성장합니다. 그래서 창업자를 지원하며 함께 성장하는 벤처스튜디오를 택했습니다.",
+          "en": "One company could run several businesses. But a company grows over the long run only when one or two people put their lives into it. So we chose a venture studio: backing founders and growing with them."
+        }
+      ]
+    }
+  },
+  "studio": {
+    "title": "Build with those who have built before.",
+    "sub": "기업을 만들어 본 사람들과 함께 기업을 만들다.",
+    "lede": {
+      "ko": "자본만 제공하지 않습니다. 전문성을 가진 사람, 새로운 문제를 해결하려는 사람, 사업을 주도적으로 이끌려는 사람과 함께 기업을 설계하고 성장시킵니다.",
+      "en": "Not only capital: we design and grow companies with people who bring deep expertise, have found a problem worth solving, and want to lead."
+    },
+    "founders": ["Technology", "Domain Expertise", "Entrepreneurial Spirit", "Ownership & Execution"],
+    "foundouble": ["Capital", "Entrepreneurial Experience", "Business Strategy", "Go-to-Market", "Corporate Development"],
+    "together": ["Shared Ownership", "Sustainable Growth", "Long-term Value"],
+    "steps": [
+      { "name": "Discover", "text": { "ko": "시장의 문제와 사업 기회를 발견하고 검증한다.", "en": "Find and validate real market problems and opportunities." } },
+      { "name": "Found", "text": { "ko": "창업자와 함께 사업 모델, 초기 조직 및 자본 구조를 설계한다.", "en": "Design the business model, first team and capital structure with the founder." } },
+      { "name": "Build", "text": { "ko": "제품과 서비스, 초기 고객, 영업 및 마케팅, 경영 체계를 구축한다.", "en": "Product, first customers, sales and marketing, and the way the company is run." } },
+      { "name": "Compound", "text": { "ko": "기업이 독립적으로 성장할 수 있는 기반을 만들고, 그 과정에서 얻은 경험과 가치를 축적한다.", "en": "Make the company able to grow on its own — and carry what we learned into the next." } }
+    ],
+    "bringTitle": "Founders lead. We carry the rest.",
+    "bringSub": "창업자가 사업에 집중할 수 있도록.",
+    "bring": ["Business Design", "Capital & Financial Strategy", "Sales & Marketing", "Operations & Organization", "Strategic Partnerships", "Investment & M&A"],
+    "partnership": [
+      {
+        "ko": "AI를 중심에 두고 사업을 설계해 반복 업무를 자동화하는, 특정 도메인에 깊은 전문성을 가진 창업자와 함께합니다. 파운더블은 창업자가 사업을 펼치는 데 집중할 수 있도록 그 밖의 일을 맡습니다.",
+        "en": "We build with founders who have deep expertise in a specific domain and design their business around AI, automating routine work. Foundouble takes on the rest, so the founder can focus on the business itself."
+      },
+      {
+        "ko": "각 기업은 창업자가 주도하며 독립적으로 성장합니다. 파운더블은 모든 기업을 직접 통제하거나 운영하지 않습니다.",
+        "en": "Each company is led by its founder and grows independently. Foundouble does not control or run every company."
+      }
+    ]
+  },
+  "thesis": {
+    "title": "Problems first. Possibilities next.",
+    "sub": "기술보다 문제에서 시작합니다.",
+    "intro": {
+      "ko": "우리는 새로운 기술 그 자체보다, 기술이 해결할 수 있는 시장의 문제에 주목합니다.",
+      "en": "We look past the technology itself to the market problems it can solve."
+    },
+    "criteria": [
+      { "title": "Unsolved Problems", "text": { "ko": "정보의 단절, 구조적인 비효율, 아직 해결되지 않은 시장의 문제.", "en": "Broken information flows, structural inefficiency, problems no one has solved." } },
+      { "title": "Technology as Leverage", "text": { "ko": "AI와 소프트웨어 등 기술을 활용하여 기존 산업의 구조를 개선할 수 있는 가능성.", "en": "AI and software that can change how an industry is structured." } },
+      { "title": "Capital Efficiency", "text": { "ko": "과도한 외부 자본에 의존하지 않고 고객과 매출, 수익성을 기반으로 성장할 수 있는 기업.", "en": "Growth on customers, revenue and profit — not heavy outside capital." } },
+      { "title": "Long-term Value", "text": { "ko": "시간이 지날수록 경쟁력이 강화되고 가치가 축적될 수 있는 사업.", "en": "Advantage that strengthens and value that accumulates over time." } }
+    ],
+    "believeQuote": {
+      "ko": "앞으로의 10년은 인류가 지금까지 겪은 모든 변화보다 빠르게 움직일 것이라고 생각합니다.",
+      "en": "The next ten years will move faster than all the change humanity has seen so far."
+    },
+    "believeBody": {
+      "ko": "기존 사업을 벤치마크하는 것으로는 부족합니다. 새로운 판에서, 새로운 사업을, 새로운 관점으로 시도해야 하고, 이제 그럴 수 있는 시대입니다.",
+      "en": "Benchmarking ordinary businesses will not be enough. New businesses, on new ground, from a new point of view: they are needed, and now they are possible."
+    }
+  },
+  "portfolio": {
+    "title": "Companies we build and believe in.",
+    "sub": "다양한 기업, 하나의 성장 철학.",
+    "making": {
+      "title": { "ko": "첫 번째 기업을 만들고 있습니다.", "en": "In the making." },
+      "sub": { "ko": "파운더블이 공동창업하는 첫 기업을 이곳에서 소개합니다.", "en": "The first company Foundouble co-founds will be introduced here." }
+    },
+    "investments": [
+      { "name": { "ko": "Michelo Robotics", "en": "Michelo Robotics" }, "sector": "Physical AI & Robotics", "logo": "michelo", "url": "" },
+      { "name": { "ko": "핑거", "en": "Finger" }, "sector": "Fintech", "logo": "finger", "url": "" },
+      { "name": { "ko": "NXI Holdings", "en": "NXI Holdings" }, "sector": "AI & Gaming Infrastructure", "logo": "shift", "url": "" },
+      { "name": { "ko": "모비어스", "en": "Mobyus" }, "sector": "Autonomous Mobile Robotics", "logo": "mobyus", "url": "" },
+      { "name": { "ko": "B/AT", "en": "B/AT" }, "sector": "Branding & Marketing", "logo": "bat", "url": "" },
+      { "name": { "ko": "르니브", "en": "RENIV" }, "sector": "Beauty", "logo": "reniv", "url": "" },
+      { "name": { "ko": "160 (엠엘투자자문)", "en": "160" }, "sector": "Investment Platform", "logo": "160", "url": "" },
+      { "name": { "ko": "트립스토어", "en": "Tripstore" }, "sector": "Travel Technology", "logo": "tripstore", "url": "" }
+    ],
+    "trackTitle": "Built, grown and sold.",
+    "trackSub": "직접 만들고, 키우고, 매각한 기업.",
+    "trackNote": {
+      "ko": "파운더블 설립 이전 창업자의 기업 경영 및 매각 경험입니다. 파운더블의 투자·매각 실적이 아닙니다.",
+      "en": "The founder's own companies before Foundouble. They are prior experience, not Foundouble's investments or exits."
+    },
+    "trackRecord": [
+      { "name": { "ko": "빅인사이트", "en": "Bigin Insight" }, "sector": "CRM & Marketing SaaS", "acquirer": { "ko": "크레센도에쿼티파트너스", "en": "Crescendo Equity Partners" }, "logo": "crescendo" },
+      { "name": { "ko": "파이어넷", "en": "Firenet" }, "sector": "Construction Materials", "acquirer": { "ko": "성호전자", "en": "Sungho Electronics" }, "logo": "sungho" }
+    ]
+  },
+  "build": {
+    "title": "Let's build something worth building.",
+    "sub": "좋은 기업을 만들고 싶은 사람들과 다음 가능성을 탐색합니다.",
+    "who": [
+      { "ko": "자신의 기술과 전문성을 기업으로 발전시키고 싶은 사람.", "en": "You want to turn your technology and expertise into a company." },
+      { "ko": "아직 해결되지 않은 시장의 문제를 발견한 사람.", "en": "You have found a market problem no one has solved." },
+      { "ko": "새로운 사업을 주도적으로 이끌고 싶은 사람.", "en": "You want to lead a new business yourself." }
+    ],
+    "closing": { "ko": "파운더블은 함께 기업을 만들어 갈 사람들을 만나고자 합니다.", "en": "Foundouble wants to meet the people it will build companies with." },
+    "privacy": { "ko": "보내 주신 이름과 이메일은 문의 답변에만 사용합니다.", "en": "Your name and email are used only to reply to your message." }
+  }
+}

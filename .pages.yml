@@ -1,0 +1,458 @@
+# Pages CMS (https://pagescms.org) — editing screen for content/site.json.
+# Every save is a commit to this repository; the site rebuilds and republishes by itself.
+content:
+  - name: site
+    label: "사이트 내용"
+    type: file
+    path: content/site.json
+    fields:
+      - name: meta
+        label: "검색·공유 정보"
+        type: object
+        fields:
+          - name: url
+            label: "홈페이지 주소"
+            type: string
+          - name: title
+            type: string
+          - name: description
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: text
+              - name: en
+                label: "English"
+                type: text
+      - name: contact
+        label: "연락처"
+        type: object
+        fields:
+          - name: email
+            label: "이메일"
+            type: string
+          - name: address
+            label: "주소"
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: string
+          - name: formAccessKey
+            label: "문의 폼 Access Key (Web3Forms)"
+            type: string
+      - name: hero
+        label: "첫 화면"
+        type: object
+        fields:
+          - name: label
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: string
+          - name: lede
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: text
+      - name: belief
+        label: "믿음 (Entrepreneurship compounds)"
+        type: object
+        fields:
+          - name: title
+            type: string
+          - name: sub
+            type: string
+          - name: lede
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: text
+              - name: en
+                label: "English"
+                type: text
+          - name: body
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: text
+              - name: en
+                label: "English"
+                type: text
+      - name: mission
+        label: "미션"
+        type: object
+        fields:
+          - name: ko
+            label: "한국어"
+            type: string
+          - name: en
+            label: "English"
+            type: text
+      - name: vision
+        label: "비전"
+        type: object
+        fields:
+          - name: ko
+            label: "한국어"
+            type: string
+          - name: en
+            label: "English"
+            type: text
+      - name: origin
+        label: "Origin (창업 이야기)"
+        type: object
+        fields:
+          - name: title
+            type: string
+          - name: sub
+            type: string
+          - name: intro
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: string
+          - name: beginning
+            type: object
+            fields:
+              - name: title
+                type: string
+              - name: sub
+                type: string
+              - name: paragraphs
+                type: object
+                list: true
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: text
+                  - name: en
+                    label: "English"
+                    type: text
+          - name: journey
+            type: object
+            fields:
+              - name: title
+                type: string
+              - name: sub
+                type: string
+              - name: parts
+                type: object
+                list: true
+                fields:
+                  - name: tag
+                    type: string
+                  - name: title
+                    type: object
+                    fields:
+                      - name: ko
+                        label: "한국어"
+                        type: string
+                      - name: en
+                        label: "English"
+                        type: string
+                  - name: text
+                    type: object
+                    fields:
+                      - name: ko
+                        label: "한국어"
+                        type: text
+                      - name: en
+                        label: "English"
+                        type: text
+          - name: learned
+            type: object
+            fields:
+              - name: title
+                type: string
+              - name: sub
+                type: string
+              - name: paragraphs
+                type: object
+                list: true
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: text
+                  - name: en
+                    label: "English"
+                    type: text
+          - name: next
+            type: object
+            fields:
+              - name: title
+                type: string
+              - name: quote
+                type: object
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: string
+                  - name: en
+                    label: "English"
+                    type: string
+              - name: paragraphs
+                type: object
+                list: true
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: text
+                  - name: en
+                    label: "English"
+                    type: text
+      - name: studio
+        label: "Studio"
+        type: object
+        fields:
+          - name: title
+            type: string
+          - name: sub
+            type: string
+          - name: lede
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: text
+              - name: en
+                label: "English"
+                type: text
+          - name: founders
+            type: string
+            list: true
+          - name: foundouble
+            type: string
+            list: true
+          - name: together
+            type: string
+            list: true
+          - name: steps
+            type: object
+            list: true
+            fields:
+              - name: name
+                type: string
+              - name: text
+                type: object
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: string
+                  - name: en
+                    label: "English"
+                    type: string
+          - name: bringTitle
+            type: string
+          - name: bringSub
+            type: string
+          - name: bring
+            type: string
+            list: true
+          - name: partnership
+            type: object
+            list: true
+            fields:
+              - name: ko
+                label: "한국어"
+                type: text
+              - name: en
+                label: "English"
+                type: text
+      - name: thesis
+        label: "Thesis"
+        type: object
+        fields:
+          - name: title
+            type: string
+          - name: sub
+            type: string
+          - name: intro
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: text
+          - name: criteria
+            type: object
+            list: true
+            fields:
+              - name: title
+                type: string
+              - name: text
+                type: object
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: string
+                  - name: en
+                    label: "English"
+                    type: text
+          - name: believeQuote
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: text
+          - name: believeBody
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: text
+              - name: en
+                label: "English"
+                type: text
+      - name: portfolio
+        label: "포트폴리오"
+        type: object
+        fields:
+          - name: title
+            type: string
+          - name: sub
+            type: string
+          - name: making
+            type: object
+            fields:
+              - name: title
+                type: object
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: string
+                  - name: en
+                    label: "English"
+                    type: string
+              - name: sub
+                type: object
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: string
+                  - name: en
+                    label: "English"
+                    type: text
+          - name: investments
+            label: "투자 기업"
+            type: object
+            list: true
+            fields:
+              - name: name
+                type: object
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: string
+                  - name: en
+                    label: "English"
+                    type: string
+              - name: sector
+                label: "분야"
+                type: string
+              - name: logo
+                label: "로고 파일 이름 (public/assets/logos, 확장자 제외)"
+                type: string
+              - name: url
+                label: "홈페이지 주소"
+                type: string
+          - name: trackTitle
+            type: string
+          - name: trackSub
+            type: string
+          - name: trackNote
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: text
+          - name: trackRecord
+            label: "창업자 경력"
+            type: object
+            list: true
+            fields:
+              - name: name
+                type: object
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: string
+                  - name: en
+                    label: "English"
+                    type: string
+              - name: sector
+                label: "분야"
+                type: string
+              - name: acquirer
+                type: object
+                fields:
+                  - name: ko
+                    label: "한국어"
+                    type: string
+                  - name: en
+                    label: "English"
+                    type: string
+              - name: logo
+                label: "로고 파일 이름 (public/assets/logos, 확장자 제외)"
+                type: string
+      - name: build
+        label: "Build with Us"
+        type: object
+        fields:
+          - name: title
+            type: string
+          - name: sub
+            type: string
+          - name: who
+            type: object
+            list: true
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: text
+          - name: closing
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: text
+          - name: privacy
+            type: object
+            fields:
+              - name: ko
+                label: "한국어"
+                type: string
+              - name: en
+                label: "English"
+                type: string
