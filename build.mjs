@@ -213,7 +213,7 @@ ${title('dm', p.title, p.sub)}
 </div>
 <footer class="foot">
 <span class="brand brand--foot hide-m" role="img" aria-label="foundouble"></span>
-<span>Foundouble<br><span class="muted">Venture Studio &amp; Investor</span></span>
+<span>Foundouble<br><span class="muted">${esc(c.meta.category)}</span></span>
 <span><a href="mailto:${esc(c.contact.email)}">${esc(c.contact.email)}</a><br><span class="muted">${esc(c.contact.address)}</span></span>
 <span class="muted">© Foundouble.</span>
 </footer>`, { id: 'contact', cls: 'scene--last' }),
@@ -280,7 +280,7 @@ const html = `<!doctype html>
 <li><a href="#portfolio">Portfolio <span>05</span></a></li>
 <li><a href="#contact">Contact <span>06</span></a></li>
 </ol>
-<p class="label" style="margin:0;color:#a19e98">Independent Venture Studio &amp; Investor</p>
+<p class="label" style="margin:0;color:#a19e98">${esc(c.meta.tagline)}</p>
 </div></nav>
 
 <div class="hud"><div class="hud__in">
