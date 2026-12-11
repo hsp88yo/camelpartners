@@ -91,10 +91,10 @@ ${title('dl', o.title, o.sub)}
   scene(`${head('02 — Our Origin · Chapter 02', '성장과 매각까지')}
 <div class="in">
 <div class="rv" style="--i:1;margin-bottom:24px"><h2 class="dm" lang="en">${esc(o.journey.title)}</h2><p class="dkr">${esc(o.journey.sub)}</p></div>
-<div class="rv" style="--i:3">
-<div class="tabs" role="group" aria-label="Chapter 02">${o.journey.parts.map((x, i) => `<button type="button" data-tab="${i}" aria-pressed="${i === 0}">${pad(i + 1)} ${esc(x.tag)}</button>`).join('')}</div>
-<div class="panel cols3" data-tab="0">${o.journey.parts.map((x, i) => `
-<div><span class="num">${pad(i + 1)} ${esc(x.tag)}</span><h3 class="h4">${esc(x.title)}</h3>${prose([x.text])}</div>`).join('')}
+<div class="panel journey rv" style="--i:3">
+<div class="tabs" role="group" aria-label="Chapter 02" data-auto="true">${o.journey.parts.map((x, i) => `<button type="button" data-tab="${i}" aria-pressed="${i === 0}"><span class="num">${pad(i + 1)}</span><span lang="en">${esc(x.tag)}</span></button>`).join('')}</div>
+<div class="cols3" data-tab="0" aria-live="off">${o.journey.parts.map((x, i) => `
+<div><h3 class="h4">${esc(x.title)}</h3>${prose([x.text])}</div>`).join('')}
 </div>
 </div>
 </div>`),

@@ -160,6 +160,7 @@
     if (nextBtn) nextBtn.disabled = i === N - 1;
     if (on) { load(i); load(i + 1); load(i - 1); }
     figure(on ? scenes[i] : null);
+    if (typeof tabClock === 'function') tabClock(scenes[i] === journeyScene);
     label();
   }
   function measure() { activate(geom().idx); }
@@ -239,14 +240,32 @@
     });
   });
 
-  /* ---------- chapter tabs (mobile) ---------- */
+  /* ---------- chapter 02: three parts that take turns every 5 seconds; choosing one holds it ---------- */
   var cols = site.querySelector('.cols3');
-  Array.prototype.forEach.call(site.querySelectorAll('.tabs button'), function (b, i, all) {
+  var tabsBox = site.querySelector('.tabs');
+  var tabBtns = Array.prototype.slice.call(site.querySelectorAll('.tabs button'));
+  var journeyScene = cols ? cols.closest('.scene') : null;
+  var tabTimer = 0, tabAuto = true, tabNow = 0;
+  function showTab(n) {
+    tabNow = (n + tabBtns.length) % tabBtns.length;
+    cols.setAttribute('data-tab', String(tabNow));
+    tabBtns.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === tabNow)); });
+  }
+  function tabClock(run) {
+    clearInterval(tabTimer); tabTimer = 0;
+    var go = run && tabAuto && !reduce.matches && !document.hidden;
+    if (tabsBox) tabsBox.setAttribute('data-auto', String(go));
+    if (go) tabTimer = setInterval(function () { showTab(tabNow + 1); }, 5000);
+  }
+  tabBtns.forEach(function (b, k) {
     b.addEventListener('click', function () {
-      cols.setAttribute('data-tab', b.getAttribute('data-tab'));
-      Array.prototype.forEach.call(all, function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      // choosing a part holds it; choosing the held part again lets them take turns again
+      tabAuto = !tabAuto && k === tabNow;
+      showTab(k);
+      tabClock(true);
     });
   });
+  document.addEventListener('visibilitychange', function () { tabClock(journeyScene && scenes[current] === journeyScene); });
 
   /* ---------- contact form ---------- */
   var form = document.getElementById('contact-form');
@@ -310,7 +329,11 @@
     });
   }
 
-  /* ---------- start ---------- */
+  /* ---------- start: always at the first scene unless the address names a section ---------- */
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  function toTop() { if (!location.hash) window.scrollTo(0, 0); }
+  toTop();
+  window.addEventListener('pageshow', function () { toTop(); measure(); });
   setMotion();
   window.addEventListener('load', measure);
 })();

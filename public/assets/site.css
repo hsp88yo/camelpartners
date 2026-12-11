@@ -353,3 +353,44 @@ main{display:block}
 .form__foot{margin-top:2px}
 #form-done{max-width:440px}
 @media (max-width:760px){.form{max-width:none;padding:16px;gap:10px}.field input{height:42px;font-size:16px}.field textarea{font-size:16px;height:76px;min-height:76px}}
+
+/* chapter 02: one part at a time, same box height for all three so nothing jumps */
+.journey{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:48px;align-items:start}
+.site .tabs{display:flex;flex-direction:column;gap:0;margin:0}
+.site .tabs button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:baseline;gap:14px;min-height:48px;padding:13px 0;border-top:1px solid var(--rule);font-size:19px;font-weight:500;letter-spacing:-.015em;color:var(--fg-muted);transition:color .3s}
+.site .tabs button:last-child{border-bottom:1px solid var(--rule)}
+.site .tabs button[aria-pressed="true"]{color:var(--fg);text-decoration:none}
+.site .tabs button::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--rule-strong)}
+.site .tabs button[aria-pressed="true"]::after{width:100%}
+.site .tabs[data-auto="true"] button[aria-pressed="true"]::after{animation:tabfill 5s linear}
+@keyframes tabfill{from{width:0}to{width:100%}}
+.site .tabs button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.site .cols3{display:grid;grid-template-columns:minmax(0,1fr);column-gap:0}
+.site .cols3>div{display:block!important;grid-area:1/1;max-width:680px;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+.site .cols3[data-tab="0"]>div:nth-child(1),.site .cols3[data-tab="1"]>div:nth-child(2),.site .cols3[data-tab="2"]>div:nth-child(3){opacity:1;visibility:visible;transition:opacity .6s var(--ease) .1s,visibility 0s}
+.site .cols3 .h4{margin:0 0 12px;font-size:22px;letter-spacing:-.02em}
+.site .cols3 .prose p{font-size:16px;line-height:1.85}
+@container (max-width:760px){
+.journey{grid-template-columns:minmax(0,1fr);row-gap:12px}
+.site .tabs{flex-direction:row;gap:0}
+.site .tabs button{flex:1;min-height:44px;padding:10px 0;font-size:14px;gap:6px;border-bottom:0;font-family:var(--font-sans);letter-spacing:0;text-transform:none}
+.site .tabs button:last-child{border-bottom:0}
+.site .cols3 .h4{font-size:17px;margin-bottom:8px}
+.site .cols3 .prose p{font-size:15px;line-height:1.72}
+}
+@media (max-width:760px) and (max-height:800px){.site .cols3 .prose p{font-size:14px;line-height:1.62}.site .cols3 .h4{font-size:16px}}
+@media (min-width:761px) and (max-height:780px){.site .cols3 .prose p{font-size:15px;line-height:1.75}}
+/* smallest phones (about 360 × 640): one more step tighter so each scene still fits */
+@media (max-width:760px) and (max-height:680px){
+.scene{padding:58px 18px 20px;gap:12px}
+.dl{font-size:28px}.dm{font-size:23px}.dkr{font-size:14px}
+.body,.prose p,.site .cols3 .prose p{font-size:13px;line-height:1.58}
+.rows li{padding:7px 0}.rows p{font-size:12.5px}
+.step,.step+.step{padding:7px 0}.step p{font-size:12.5px}
+.bring li{padding:6px 0;font-size:12.5px}
+.who li{padding:6px 0;font-size:13px}
+.tile{aspect-ratio:3/1}
+.acq li{padding:9px 0}
+.lnk--xl{font-size:25px}
+.scene--last{padding-bottom:100px}
+}
